@@ -1,0 +1,191 @@
+/* font */
+@font-face {
+    font-family: "Segoe UI";
+    src: url(./Assets/segoe\ UI.ttf) format("truetype");
+}
+
+:root {
+    --background: #101114;
+    --primary-color: #1c1d20;
+    --secondary-color: #4a4d57;
+    --accent-color: #00ffc4;
+    --text-color: #f9f9f9;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    min-height: 100dvh;
+    background-color: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.7rem;
+}
+
+/* start style todo container */
+.container {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 6rem;
+}
+
+/* title */
+.container .title-container {
+    margin-bottom: 1.3rem;
+    font-size: 3rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+/* input container style */
+.container .input-container {
+    position: relative;
+}
+
+/* input style */
+.container .input-container .todo-input {
+    padding: 0.8rem 1.3rem;
+    width: 100%;
+    background: none;
+    border: 2px solid var(--secondary-color);
+    border-radius: 1rem;
+    font: inherit;
+    color: var(--text-color);
+    caret-color: var(--accent-color);
+    outline: none;
+}
+
+/* add todo button style */
+.container .input-container .add-todo-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: var(--accent-color);
+    height: 100%;
+    padding: 0 2rem;
+    border: none;
+    border-radius: 1rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--background);
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+        background-color: #00e3ae;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+/* todo list style */
+.container .todo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* todo item style */
+.container .todo-list .todo-item {
+    background-color: var(--primary-color);
+    border-radius: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    user-select: none;
+}
+
+.container .todo-list .todo-item .title-and-checkbox-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container .todo-list .todo-item .label-checkbox {
+    border: 2px solid var(--accent-color);
+    border-radius: 8px;
+    min-height: 1.2rem;
+    min-width: 1.2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+/* check box handling */
+input[type="checkbox"]:checked ~ .label-checkbox {
+    background-color: var(--accent-color);
+}
+
+input[type="checkbox"]:checked ~ .label-checkbox svg {
+    fill: var(--primary-color);
+}
+
+input[type="checkbox"]:checked ~ .todo-text-container .todo-text {
+    text-decoration: line-through;
+    color: var(--secondary-color);
+}
+
+input[type="checkbox"] {
+    display: none;
+}
+
+.container .todo-list .todo-item .todo-text {
+    margin-left: 1rem;
+    transition: all 0.3s ease;
+}
+
+/* deleter button style */
+.container .todo-list .todo-item .delete-btn {
+    padding: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.container .todo-list .todo-item .delete-btn svg {
+    transition: all 0.3s ease;
+}
+
+.container .todo-list .todo-item .delete-btn:hover svg {
+    fill: #ff0033;
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    html {
+        font-size: 16px;
+    }
+
+    .container .input-container .add-todo-btn {
+        position: unset;
+        width: 100%;
+        padding: 0.9rem;
+        margin-top: 0.6rem;
+    }
+
+    .container {
+        margin-top: 3.3rem;
+    }
+
+    .container .title-container {
+        font-size: 3.3rem;
+    }
+}
