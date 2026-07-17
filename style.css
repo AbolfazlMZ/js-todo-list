@@ -8,7 +8,7 @@
     --background: #101114;
     --primary-color: #1c1d20;
     --secondary-color: #4a4d57;
-    --accent-color: #00ffc4;
+    --accent-color: 139, 92, 246;
     --text-color: #f9f9f9;
 }
 
@@ -16,6 +16,10 @@
     padding: 0;
     margin: 0;
     box-sizing: border-box;
+}
+
+li {
+    list-style: none;
 }
 
 body {
@@ -47,7 +51,7 @@ body {
     font-weight: 800;
     text-transform: uppercase;
     text-align: center;
-    color: var(--accent-color);
+    color: rgb(var(--accent-color));
 }
 
 /* input container style */
@@ -64,8 +68,19 @@ body {
     border-radius: 1rem;
     font: inherit;
     color: var(--text-color);
-    caret-color: var(--accent-color);
+    caret-color: rgb(var(--accent-color));
     outline: none;
+    transition: all 0.3s ease;
+
+    &:focus {
+        border-color: rgb(var(--accent-color));
+        box-shadow: 0 0 8px rgba(var(--accent-color), 0.3), 0 0 25px rgba(var(--accent-color), 0.2);
+    }
+}
+
+.container .input-container .todo-input:not(:placeholder-shown) {
+    border-color: rgb(var(--accent-color));
+    box-shadow: 0 0 20px rgba(0, 255, 195, 0.2);
 }
 
 /* add todo button style */
@@ -73,7 +88,7 @@ body {
     position: absolute;
     top: 0;
     right: 0;
-    background-color: var(--accent-color);
+    background-color: rgb(var(--accent-color));
     height: 100%;
     padding: 0 2rem;
     border: none;
@@ -83,14 +98,6 @@ body {
     color: var(--background);
     cursor: pointer;
     transition: all 0.3s ease;
-
-    &:hover {
-        background-color: #00e3ae;
-    }
-
-    &:active {
-        transform: scale(0.98);
-    }
 }
 
 /* todo list style */
@@ -118,7 +125,7 @@ body {
 }
 
 .container .todo-list .todo-item .label-checkbox {
-    border: 2px solid var(--accent-color);
+    border: 2px solid rgb(var(--accent-color));
     border-radius: 8px;
     min-height: 1.2rem;
     min-width: 1.2rem;
@@ -127,11 +134,12 @@ body {
     align-items: center;
     flex-shrink: 0;
     transition: all 0.3s ease;
+    cursor: pointer;
 }
 
 /* check box handling */
 input[type="checkbox"]:checked ~ .label-checkbox {
-    background-color: var(--accent-color);
+    background-color: rgb(var(--accent-color));
 }
 
 input[type="checkbox"]:checked ~ .label-checkbox svg {
